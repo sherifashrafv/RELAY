@@ -10,7 +10,6 @@ import {
     verifyRefreshToken,
   } from './token.service.js';
 import type { LoginInput, RegisterInput } from './auth.validation.js';
-import { env } from '../../config/env.js';
 
 
 // register organization service

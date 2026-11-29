@@ -1,4 +1,6 @@
+
 import { Request, Response, NextFunction } from 'express';
+import { ZodError } from 'zod';
 import { AppError } from '../errors/app-error.js';
 
 export const errorMiddleware = (
@@ -9,14 +11,29 @@ export const errorMiddleware = (
 ) => {
   console.error(err);
 
-  const statusCode = 
-  err instanceof AppError ? err.statusCode : 500;
+  // Handle Zod validation errors
+  if (err instanceof ZodError) {
+    return res.status(400).json({
+      success: false,
+      message: 'Validation failed',
+      errors: err.issues.map((issue) => ({
+        field: issue.path.join('.'),
+        message: issue.message,
+      })),
+    });
+  }
 
-  const message =
-    err instanceof AppError ? err.message : 'Internal Server Error';
+  // Handle application errors
+  if (err instanceof AppError) {
+    return res.status(err.statusCode).json({
+      success: false,
+      message: err.message,
+    });
+  }
 
-  res.status(statusCode).json({
+  // Handle unexpected errors
+  return res.status(500).json({
     success: false,
-    message,
+    message: 'Internal Server Error',
   });
 };

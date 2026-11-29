@@ -48,6 +48,13 @@ export const authorizePermission = (...requiredPermissions: string[]) => {
       const hasAllPermissions = requiredPermissions.every(
         (permission) => userPermissions.includes(permission)
       );
+       
+      console.log({
+        userId: req.user.id,
+        organizationId,
+        requiredPermissions,
+        userPermissions,
+      });
 
       if (!hasAllPermissions) {
         throw new AppError(
