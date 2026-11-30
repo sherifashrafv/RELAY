@@ -79,29 +79,29 @@ export const getAssetByIdController = async (
 };
 
 export const updateAssetController = async (
-  req: AuthRequest,
-  res: Response,
-  next: NextFunction,
-) => {
-  try {
-    const { id } = assetIdParamSchema.parse(req.params);
-    const input = updateAssetSchema.parse(req.body);
-
-    const asset = await updateAssetService(
-      req.organizationId!,
-      id,
-      input,
-    );
-
-    res.status(200).json({
-      success: true,
-      data: asset,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const { id } = assetIdParamSchema.parse(req.params);
+  
+      const input = updateAssetSchema.parse(req.body);
+  
+      const asset = await updateAssetService(
+        req.organizationId!,
+        id,
+        input,
+      );
+  
+      res.status(200).json({
+        success: true,
+        data: asset,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
 export const deleteAssetController = async (
   req: AuthRequest,
   res: Response,

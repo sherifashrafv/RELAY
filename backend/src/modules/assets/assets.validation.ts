@@ -40,12 +40,24 @@ const createAssetSchema = z.object({
   notes: z.string().trim().nullable().optional(),
 });
 
+
 const updateAssetSchema = createAssetSchema
   .omit({
     customerId: true,
+    status: true,
   })
-  .partial();
+  .extend({
+    status: assetStatusSchema.optional(),
+  })
+  .partial()
+  .refine(
+    (data) => Object.keys(data).length > 0,
+    {
+      message: 'At least one field is required for update',
+    },
+  );
 
+  
 const assetIdParamSchema = z.object({
   id: z.string().uuid(),
 });
